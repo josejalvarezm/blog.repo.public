@@ -1,0 +1,67 @@
+/* Clarity Design System styles */
+@import '@clr/ui/clr-ui.min.css';
+@import '@clr/icons/clr-icons.min.css';
+@import '@cds/core/global.min.css';
+
+/* Global Typography and Spacing */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: "Metropolis", "Avenir Next", "Helvetica Neue", Arial, sans-serif; 
+  line-height: 1.6;
+}
+
+/* Ensure Metropolis font is applied to all text elements globally */
+*, *::before, *::after {
+  font-family: "Metropolis", "Avenir Next", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Override Clarity Design System font defaults */
+.clr-font,
+[cds-text],
+.card,
+.card-header,
+.card-block,
+h1, h2, h3, h4, h5, h6,
+p, span, div, a {
+  font-family: "Metropolis", "Avenir Next", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Mobile-first responsive improvements */
+@media (max-width: 768px) {
+  /* Ensure content doesn't overflow on mobile */
+  * {
+    box-sizing: border-box;
+  }
+  
+  /* Improve text readability on mobile */
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+    line-height: 1.5;
+  }
+  
+  /* Make sure all content respects mobile boundaries */
+  .content-container,
+  .main-wrapper,
+  .main-content {
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+  
+  /* Typography adjustments for mobile */
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.125rem; }
+  h5 { font-size: 1rem; }
+  h6 { font-size: 0.875rem; }
+  
+  /* Ensure proper spacing on mobile */
+  [cds-layout*="p:lg"] {
+    padding: 1rem !important;
+  }
+  
+  [cds-layout*="gap:xl"] {
+    gap: 1rem !important;
+  }
+}

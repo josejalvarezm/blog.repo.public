@@ -1,0 +1,141 @@
+<div cds-layout="vertical gap:xl" class="about-blog-container">
+  <!-- Hero Section -->
+  <section cds-layout="vertical gap:lg align:center" class="hero-section">
+    <div cds-layout="p:lg">
+      <cds-icon shape="note" size="64"></cds-icon>
+    </div>
+    <h1 cds-text="display" class="page-title">About This Blog</h1>
+    <p cds-text="subsection" cds-layout="p:md" class="hero-subtitle">
+      A technical divulgation project focused on practical engineering insights, architectural experiments, and transparent technical storytelling.
+    </p>
+  </section>
+
+  <!-- Main Content -->
+  <div cds-layout="horizontal gap:xl align:top @lg:vertical" class="content-wrapper">
+    <main cds-layout="align:stretch" class="main-content">
+      
+      <!-- Mission Section -->
+      <section cds-layout="vertical gap:lg" class="content-section">
+        <div class="card">
+          <div class="card-header">
+            <h2 cds-text="section">Mission & Purpose</h2>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:md">
+            <p cds-text="label">
+              This blog serves as a technical divulgation platform where complex engineering concepts are broken down into practical, actionable insights. 
+              Rather than theoretical discussions, you'll find real-world implementations, honest trade-off analyses, and working solutions to common architectural challenges.
+            </p>
+            <p cds-text="label">
+              Every post is designed to bridge the gap between academic computer science and day-to-day engineering work, providing clarity over complexity and practical value over theoretical perfection.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scope Section -->
+      <section cds-layout="vertical gap:lg" class="content-section">
+        <div class="card">
+          <div class="card-header">
+            <h2 cds-text="section">What You'll Find Here</h2>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:md">
+            <div cds-layout="vertical gap:sm">
+              <div cds-layout="horizontal gap:md align:left">
+                <cds-icon shape="cloud-network" size="16" ></cds-icon>
+                <span cds-text="label"><strong>System Migrations:</strong> Real-world experiences with database migrations, framework upgrades, and architectural transitions</span>
+              </div>
+              <div cds-layout="horizontal gap:md align:left">
+                <cds-icon shape="flask" size="16" ></cds-icon>
+                <span cds-text="label"><strong>Prototype Development:</strong> From concept to MVP, including technology selection rationale and implementation strategies</span>
+              </div>
+              <div cds-layout="horizontal gap:md align:left">
+                <cds-icon shape="cluster" size="16" ></cds-icon>
+                <span cds-text="label"><strong>Architectural Experiments:</strong> Testing new patterns, evaluating emerging technologies, and measuring real performance impacts</span>
+              </div>
+              <div cds-layout="horizontal gap:md align:left">
+                <cds-icon shape="book" size="16" ></cds-icon>
+                <span cds-text="label"><strong>Engineering Philosophy:</strong> Thoughts on code quality, team dynamics, and sustainable development practices</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approach Section -->
+      <section cds-layout="vertical gap:lg" class="content-section">
+        <div class="card">
+          <div class="card-header">
+            <h2 cds-text="section">Editorial Approach</h2>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:md">
+            <div cds-layout="vertical gap:sm">
+              <p cds-text="label"><strong>Transparency First:</strong> Every technical decision includes honest discussion of trade-offs, limitations, and potential alternatives.</p>
+              <p cds-text="label"><strong>Working Code:</strong> All examples are tested, practical implementations rather than theoretical pseudocode.</p>
+              <p cds-text="label"><strong>Clarity Over Hype:</strong> Focus on understanding rather than showcasing the latest trends, with emphasis on long-term maintainability.</p>
+              <p cds-text="label"><strong>Context Matters:</strong> Solutions are presented with their specific constraints, team size, and business requirements clearly outlined.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside cds-layout="@lg:order:first" class="sidebar">
+      <div cds-layout="vertical gap:lg">
+        
+        <!-- Target Audience -->
+        <div class="card">
+          <div class="card-header">
+            <h3 cds-text="subsection">Who This Is For</h3>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:sm">
+            <div cds-layout="horizontal gap:md align:left">
+              <cds-icon shape="user" size="24"></cds-icon>
+              <span cds-text="label">Software Engineers</span>
+            </div>
+            <div cds-layout="horizontal gap:md align:left">
+              <cds-icon shape="user" size="24"></cds-icon>
+              <span cds-text="label">System Architects</span>
+            </div>
+            <div cds-layout="horizontal gap:md align:left">
+              <cds-icon shape="user" size="24"></cds-icon>
+              <span cds-text="label">Technical Leaders</span>
+            </div>
+            <div cds-layout="horizontal gap:md align:left">
+              <cds-icon shape="user" size="24"></cds-icon>
+              <span cds-text="label">Curious Developers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Help -->
+        <div class="card">
+          <div class="card-header">
+            <h3 cds-text="subsection">How to Navigate</h3>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:sm">
+            <p cds-text="label">Articles are tagged by technology, complexity level, and implementation context. Use the search and filtering features to find content relevant to your current challenges.</p>
+            <div cds-layout="horizontal gap:md" class="nav-links">
+              <a routerLink="/blog" class="btn btn-outline">Browse Articles</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card">
+          <div class="card-header">
+            <h3 cds-text="subsection">Get in Touch</h3>
+          </div>
+          <div class="card-block" cds-layout="vertical gap:sm">
+            <p cds-text="label">Questions about a specific implementation? Want to discuss an architectural challenge? Feel free to reach out.</p>
+            <div cds-layout="horizontal gap:md">
+              <a href="mailto:contact@josealvarez.dev" class="btn btn-outline btn-sm">Contact</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+</div>

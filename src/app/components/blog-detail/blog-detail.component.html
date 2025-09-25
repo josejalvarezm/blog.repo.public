@@ -1,0 +1,194 @@
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <clr-spinner clrMedium>Loading article...</clr-spinner>
+</div>
+
+<!-- Error State -->
+<div class="error-container" *ngIf="error && !loading">
+  <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="false">
+    <clr-alert-item>
+      <span class="alert-text">{{ error }}</span>
+    </clr-alert-item>
+  </clr-alert>
+  <div class="error-actions">
+    <button class="btn btn-outline" routerLink="/">
+      <cds-icon shape="arrow" direction="left"></cds-icon>
+      Back to Blog
+    </button>
+  </div>
+</div>
+
+<!-- Article Content -->
+<article class="blog-article" *ngIf="article && !loading && !error">
+  <!-- Article Header -->
+  <div class="article-header">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav">
+      <button class="btn btn-link breadcrumb-link" routerLink="/">
+        <cds-icon shape="arrow" direction="left"></cds-icon>
+        Back to Blog
+      </button>
+    </nav>
+
+
+    <!-- Article Title -->
+    <h1 class="article-title" cds-layout="m-b:md">{{ article.title }}</h1>
+
+    <!-- Article Meta Information -->
+  <div class="article-meta" cds-layout="horizontal gap:sm align:center">
+      <div class="meta-item" cds-layout="horizontal gap:xs align:center">
+        <cds-icon shape="calendar"></cds-icon>
+        <time class="meta-date" cds-layout="m-l:xss" [dateTime]="article.publishedAt">{{ formatDate(article.publishedAt) }}</time>
+      </div>
+      <div class="meta-item" *ngIf="article.author" cds-layout="horizontal gap:xss align:center">
+        <cds-icon shape="user"></cds-icon>
+        <span class="meta-author" cds-layout="m-l:xss">{{ article.author.name }}</span>
+      </div>
+      <div class="article-tags" *ngIf="(article.tags && article.tags.length > 0) || (article.keywords && article.keywords.length > 0)" cds-layout="horizontal gap:xs align:center">
+        <span class="tag" *ngFor="let tag of article.tags">{{ tag }}</span>
+        <span status="info" class="label" *ngFor="let keyword of article.keywords">{{ keyword }}</span>
+      </div>
+      <div class="meta-item" *ngIf="article.readingTime" cds-layout="horizontal gap:xs align:center">
+        <cds-icon shape="clock"></cds-icon>
+        <span class="meta-reading-time">{{ article.readingTime }} min read</span>
+      </div>
+    </div>
+
+    <!-- Article Excerpt -->
+    <p class="article-excerpt" *ngIf="article.excerpt">{{ article.excerpt }}</p>
+  </div>
+
+  <!-- Article Content -->
+  <main class="article-content">
+    <div class="content-body">
+      <markdown [data]="article.content || article.excerpt" (ready)="onMarkdownReady()">
+      </markdown>
+    </div>
+  </main>
+
+  <!-- Related Links Section -->
+  <section class="related-links" *ngIf="relatedArticles && relatedArticles.length > 0">
+    <h3 class="section-title">Related Articles</h3>
+    <div class="related-articles-grid">
+      <div class="related-article-card" *ngFor="let related of relatedArticles" [routerLink]="['/blog', related.slug]">
+        <div class="related-card-content">
+          <h4 class="related-title">{{ related.title }}</h4>
+          <time class="related-date">{{ formatDate(related.publishedAt) }}</time>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comments Section -->
+  <section class="comments-section" *ngIf="false">
+    <h3 class="section-title">Comments</h3>
+
+    <!-- Existing Comments -->
+    <div class="existing-comments" *ngIf="comments && comments.length > 0">
+      <div class="comment-card" *ngFor="let comment of comments">
+        <div class="comment-header">
+          <div class="comment-author">
+            <cds-icon shape="user" class="comment-avatar"></cds-icon>
+            <span class="author-name">{{ comment.name }}</span>
+          </div>
+          <time class="comment-date">{{ formatDate(comment.date) }}</time>
+        </div>
+        <div class="comment-content">
+          <p>{{ comment.message }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Comments State -->
+    <div class="no-comments" *ngIf="false" >
+      <cds-icon shape="chat-bubble" class="no-comments-icon"></cds-icon>
+      <p>Be the first to comment on this article!</p>
+    </div>
+
+    <!-- Comment Form -->
+    <div class="comment-form-container" *ngIf="false">
+      <h4 class="form-title">Leave a Comment</h4>
+      <form class="comment-form" [formGroup]="commentForm" (ngSubmit)="onSubmitComment()">
+        <div class="form-row">
+          <clr-input-container>
+            <label for="comment-name">Name</label>
+            <input clrInput id="comment-name" type="text" formControlName="name" placeholder="Your name" required>
+            <clr-control-error *clrIfError="'required'">Name is required</clr-control-error>
+          </clr-input-container>
+        </div>
+
+        <div class="form-row">
+          <clr-input-container>
+            <label for="comment-email">Email</label>
+            <input clrInput id="comment-email" type="email" formControlName="email" placeholder="your.email@example.com"
+              required>
+            <clr-control-error *clrIfError="'required'">Email is required</clr-control-error>
+            <clr-control-error *clrIfError="'email'">Please enter a valid email</clr-control-error>
+          </clr-input-container>
+        </div>
+
+        <div class="form-row">
+          <clr-textarea-container>
+            <label for="comment-message">Comment</label>
+            <textarea clrTextarea id="comment-message" formControlName="message" placeholder="Share your thoughts..."
+              rows="4" required></textarea>
+            <clr-control-error *clrIfError="'required'">Comment is required</clr-control-error>
+          </clr-textarea-container>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="commentForm.invalid || submittingComment">
+            <cds-icon shape="plus" *ngIf="!submittingComment"></cds-icon>
+            <clr-spinner clrSmall *ngIf="submittingComment"></clr-spinner>
+            {{ submittingComment ? 'Posting...' : 'Post Comment' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Article Footer -->
+  <footer class="article-footer">
+    <div class="footer-actions">
+      <button class="btn btn-primary" routerLink="/">
+        <cds-icon shape="view-list"></cds-icon>
+        View More Articles
+      </button>
+    </div>
+  </footer>
+</article>
+
+<!-- Not Found State -->
+<div class="not-found-container" *ngIf="!article && !loading && !error">
+  <div class="not-found-content">
+    <cds-icon shape="exclamation-triangle" class="not-found-icon"></cds-icon>
+    <h3>Article Not Found</h3>
+    <p>The article you're looking for doesn't exist or has been removed.</p>
+    <button class="btn btn-outline" routerLink="/">
+      <cds-icon shape="arrow left"></cds-icon>
+      Back to Blog
+    </button>
+  </div>
+</div>
+
+<!-- Diagram Zoom Modal -->
+<clr-modal [(clrModalOpen)]="showDiagramModal" [clrModalSize]="'xl'" [clrModalClosable]="true">
+  <h3 class="modal-title">
+    <cds-icon shape="line-chart" size="36"></cds-icon>
+    Interactive Diagram
+    <span class="interaction-hints">
+      <cds-icon shape="search" size="14"></cds-icon> Scroll to zoom • 
+      <cds-icon shape="cursor-hand-grab" size="14"></cds-icon> Drag to pan • 
+      <cds-icon shape="cursor-hand-click" size="14"></cds-icon> Double-click to reset
+    </span>
+  </h3>
+  <div class="modal-body">
+    <div class="zoomed-diagram" id="modal-diagram-container"></div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" cds-layout="m-t:md" (click)="closeDiagramModal()">
+      <cds-icon shape="times"></cds-icon>
+      Close
+    </button>
+  </div>
+</clr-modal>

@@ -1,0 +1,308 @@
+/* Mermaid diagram styling for better visibility */
+.mermaid-diagram {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.02);
+    
+    &::after {
+      content: '🔍 Click to zoom';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: 'Metropolis', 'Inter', 'Segoe UI', Arial, sans-serif;
+      z-index: 10;
+    }
+  }
+  
+  svg {
+    max-width: 100%;
+    height: auto;
+    min-height: 400px; /* Ensure minimum height for readability */
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  &:hover svg {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Scale text for better readability */
+  text {
+    font-size: 14px !important;
+    font-family: 'Metropolis', 'Inter', 'Segoe UI', Arial, sans-serif !important;
+  }
+  
+  /* Make flowchart nodes larger */
+  .node rect,
+  .node circle,
+  .node ellipse,
+  .node polygon {
+    stroke-width: 2px;
+  }
+  
+  /* Ensure diagram takes full width on larger screens */
+  @media (min-width: 768px) {
+    svg {
+      min-height: 500px;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    svg {
+      min-height: 600px;
+    }
+  }
+}
+
+/* Additional styling for markdown content with mermaid */
+.content-body {
+  .mermaid-diagram {
+    overflow-x: auto;
+    
+    /* Ensure scrollable on mobile if needed */
+    @media (max-width: 767px) {
+      svg {
+        min-width: 100%;
+        min-height: 300px;
+      }
+    }
+  }
+}
+
+/* Modal styling for zoomed diagrams */
+.zoomed-diagram {
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  position: relative;
+  user-select: none;
+  border: 1px solid #e0e0e0;
+  
+  svg {
+    max-width: none !important;
+    max-height: none !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: auto !important;
+    transform-origin: 0 0; /* Top-left origin for predictable coordinate system */
+    transition: transform 0.1s ease-out;
+    cursor: grab;
+    
+    &:active {
+      cursor: grabbing;
+    }
+  }
+  
+  // Add a subtle indication that the area is interactive
+  &:hover {
+    border-color: #007cbb;
+  }
+}
+
+/* Modal title styling */
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Metropolis', 'Inter', 'Segoe UI', Arial, sans-serif;
+  flex-wrap: wrap;
+  
+  .interaction-hints {
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: #666;
+    margin-left: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    cds-icon {
+      color: #007cbb;
+      vertical-align: middle;
+    }
+  }
+}
+
+
+/* Mobile responsive adjustments for blog detail */
+@media (max-width: 768px) {
+  .blog-article {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .article-header {
+    padding: 1rem 0;
+    
+    .article-title {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    
+    .article-meta {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      
+      .meta-item {
+        font-size: 0.875rem;
+      }
+      
+      .article-tags {
+        width: 100%;
+        margin-top: 0.5rem;
+        
+        .tag, .label {
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+        }
+      }
+    }
+    
+    .article-excerpt {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 1rem 0;
+    }
+  }
+  
+  .article-content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    
+    .content-body {
+      width: 100%;
+      
+      /* Make sure markdown content is responsive */
+      :global(h1), :global(h2), :global(h3), :global(h4), :global(h5), :global(h6) {
+        font-size: clamp(1.2rem, 5vw, 2rem);
+        line-height: 1.3;
+        margin: 1.5rem 0 1rem 0;
+        word-wrap: break-word;
+      }
+      
+      :global(p) {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        word-wrap: break-word;
+        max-width: none;
+      }
+      
+      :global(pre) {
+        overflow-x: auto;
+        font-size: 0.875rem;
+        padding: 1rem;
+        border-radius: 4px;
+        margin: 1rem 0;
+      }
+      
+      :global(code) {
+        font-size: 0.875rem;
+        word-wrap: break-word;
+      }
+      
+      :global(img) {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+      }
+      
+      :global(table) {
+        overflow-x: auto;
+        display: block;
+        white-space: nowrap;
+        margin: 1rem 0;
+      }
+    }
+  }
+  
+  .breadcrumb-nav {
+    margin-bottom: 1rem;
+    
+    .breadcrumb-link {
+      font-size: 0.875rem;
+      padding: 0.5rem 0;
+    }
+  }
+  
+  .related-links {
+    margin-top: 2rem;
+    
+    .related-articles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .related-article-card {
+      padding: 1rem;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+    }
+  }
+  
+  /* Modal adjustments for mobile */
+  .modal-title {
+    .interaction-hints {
+      display: none; /* Hide interaction hints on mobile */
+    }
+  }
+  
+  .zoomed-diagram {
+    height: 50vh; /* Smaller height on mobile */
+  }
+}
+
+/* Clarity table styling for markdown tables */
+::ng-deep .article-content {
+  table {
+    /* @extend .table; removed due to missing selector */
+    margin: 1rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    
+    th, td {
+      padding: 0.5rem 1rem;
+      text-align: left;
+      border: 1px solid var(--clr-color-neutral-300);
+    }
+    
+    th {
+      background-color: var(--clr-color-neutral-100);
+      font-weight: 600;
+    }
+    
+    tbody tr:nth-child(even) {
+      background-color: var(--clr-color-neutral-50);
+    }
+    
+    tbody tr:hover {
+      background-color: var(--clr-color-neutral-100);
+    }
+  }
+}

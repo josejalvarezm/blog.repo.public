@@ -1,0 +1,113 @@
+<div class="blog-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Latest Articles</h1>
+    <p class="page-description">
+      Architecting by prototyping: bridging design intent with working code.
+    </p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <clr-spinner clrMedium>Loading articles...</clr-spinner>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error && !loading">
+    <clr-alert [clrAlertType]="'danger'">
+      <clr-alert-item>
+        <span class="alert-text">{{ error }}</span>
+      </clr-alert-item>
+    </clr-alert>
+  </div>
+
+  <!-- Articles Content -->
+  <div class="articles-content " *ngIf="!loading && !error" cds-layout="m-t:xl">
+    <!-- Featured Post -->
+    <section class="featured-section" *ngIf="featuredArticle">
+      <h2 class="section-title">Featured Post</h2>
+      <article class="featured-article">
+        <div class="article-card featured-card" [routerLink]="['/blog', featuredArticle.slug]">
+          <div class="card-image">
+            <img *ngIf="featuredArticle.coverImage?.url; else noImage" 
+                 [src]="featuredArticle.coverImage?.url" 
+                 [alt]="featuredArticle.coverImage?.altText || 'Featured article cover'"
+                 fetchpriority="high"
+                 loading="eager">
+            <ng-template #noImage>
+              <img src="/assets/placeholder.jpg" 
+                   alt="No cover image"
+                   fetchpriority="high"
+                   loading="eager">
+            </ng-template>
+          </div>
+          <div class="card-content">
+            <h3 class="article-title">{{ featuredArticle.title }}</h3>
+            <div class="article-meta">
+              <span class="meta-date">{{ formatDate(featuredArticle.publishedAt) }}</span>
+              <span class="meta-separator">•</span>
+              <span class="meta-author">{{ featuredArticle.author?.name }}</span>
+              <span class="meta-separator" *ngIf="featuredArticle.readingTime">•</span>
+              <span class="meta-reading-time" *ngIf="featuredArticle.readingTime">{{ featuredArticle.readingTime }} min read</span>
+            </div>
+            <p class="article-excerpt" *ngIf="featuredArticle.excerpt">
+              {{ featuredArticle.excerpt }}
+            </p>
+            <div class="article-tags" *ngIf="(featuredArticle.tags && featuredArticle.tags.length > 0) || (featuredArticle.keywords && featuredArticle.keywords.length > 0)">
+              <span class="tag" *ngFor="let tag of featuredArticle.tags?.slice(0, 3)">{{ tag }}</span>
+              <span status="info" class="label" *ngFor="let keyword of featuredArticle.keywords?.slice(0, 3)">{{ keyword }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="recent-posts-section" *ngIf="regularArticles.length > 0">
+      <h2 class="section-title">Recent Posts</h2>
+      <div class="articles-grid">
+        <article class="article-item" *ngFor="let article of regularArticles; trackBy: trackByArticleId">
+          <div class="article-card" [routerLink]="['/blog', article.slug]">
+            <div class="card-image">
+              <img *ngIf="article.coverImage?.url; else noImage" 
+                   [src]="article.coverImage?.url" 
+                   [alt]="article.coverImage?.altText || 'Post cover'"
+                   loading="lazy">
+              <ng-template #noImage>
+                <img src="/assets/placeholder.jpg" 
+                     alt="No cover image"
+                     loading="lazy">
+              </ng-template>
+            </div>
+            <div class="card-content">
+              <h3 class="article-title">{{ article.title }}</h3>
+              <div class="article-meta">
+                <span class="meta-date">{{ formatDate(article.publishedAt) }}</span>
+                <span class="meta-separator">•</span>
+                <span class="meta-author" *ngIf="article.author">{{ article.author.name }}</span>
+                <span class="meta-separator" *ngIf="article.author && article.readingTime">•</span>
+                <span class="meta-reading-time" *ngIf="article.readingTime">{{ article.readingTime }} min read</span>
+              </div>
+              <p class="article-excerpt" *ngIf="article.excerpt">
+                {{ article.excerpt }}
+              </p>
+              <div class="article-tags" *ngIf="(article.tags && article.tags.length > 0) || (article.keywords && article.keywords.length > 0)">
+                <span class="tag" *ngFor="let tag of article.tags?.slice(0, 3)">{{ tag }}</span>
+                <span status="info" class="label" *ngFor="let keyword of article.keywords?.slice(0, 3)">{{ keyword }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="articles.length === 0">
+      <div class="empty-content">
+        <cds-icon shape="file" size="64"></cds-icon>
+        <h3>No articles found</h3>
+        <p>Check back later for new content!</p>
+      </div>
+    </div>
+  </div>
+</div>

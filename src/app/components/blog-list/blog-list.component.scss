@@ -1,0 +1,282 @@
+/* Ensure articles-content fills main-column and aligns with header */
+.articles-content {
+  width: 100%;
+  min-width: 0;
+}
+
+
+// Material Design 3 Blog Homepage Styles
+.blog-list-container {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Page Header */
+
+.page-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: break-word;
+  
+}
+
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+
+.page-description {
+  display: block;
+  width: 100%;
+  font-size: 1.125rem;
+  color: var(--clr-color-neutral-700);
+  margin: 16px 0 0 0;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Loading and Error States */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.error-container {
+  margin: 24px 0;
+}
+
+/* Section Styles */
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--clr-color-neutral-1000);
+  margin: 24px 0 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--clr-color-action-600);
+  display: inline-block;
+}
+
+.featured-section {
+  margin-bottom: 48px;
+}
+
+.recent-posts-section {
+  margin-bottom: 48px;
+}
+
+/* Article Cards */
+.article-card {
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: var(--clr-color-action-300);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.featured-card {
+  .card-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 32px;
+    
+    .article-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--clr-color-neutral-1000);
+      margin: 0 0 16px 0;
+      line-height: 1.3;
+    }
+  }
+}
+
+.card-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  .article-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--clr-color-neutral-1000);
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+  }
+
+  .article-excerpt {
+    color: var(--clr-color-neutral-700);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Article Meta */
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--clr-color-neutral-600);
+
+  .meta-separator {
+    color: var(--clr-color-neutral-400);
+  }
+
+  .meta-date, .meta-author, .meta-reading-time {
+    white-space: nowrap;
+  }
+}
+
+/* Tags */
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.tag {
+  color: var(--clr-color-action-600);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Articles Grid */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.article-item {
+  height: 100%;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+
+  .empty-content {
+    max-width: 400px;
+    margin: 0 auto;
+
+    clr-icon {
+      color: var(--clr-color-neutral-400);
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: var(--clr-color-neutral-600);
+      margin: 0 0 16px 0;
+    }
+
+    p {
+      color: var(--clr-color-neutral-500);
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+  }
+
+  .featured-card .card-content {
+    padding: 24px;
+
+    .article-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .featured-card .card-content {
+    padding: 20px;
+
+    .article-title {
+      font-size: 1.375rem;
+    }
+  }
+
+  .article-meta {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
